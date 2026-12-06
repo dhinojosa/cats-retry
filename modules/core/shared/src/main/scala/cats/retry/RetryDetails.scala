@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 import scala.concurrent.duration.FiniteDuration
 

@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 import cats.Id
 import cats.syntax.semigroup.*

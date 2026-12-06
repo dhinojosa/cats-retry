@@ -1,7 +1,7 @@
-package retry.syntax
+package cats.retry.syntax
 
 import cats.effect.Temporal
-import retry.*
+import cats.retry.*
 
 extension [F[_], A](action: => F[A])
 
@@ -9,7 +9,7 @@ extension [F[_], A](action: => F[A])
       policy: RetryPolicy[F, A],
       valueHandler: ValueHandler[F, A]
   )(using T: Temporal[F]): F[Either[A, A]] =
-    retry.retryingOnFailures(action)(
+    cats.retry.retryingOnFailures(action)(
       policy = policy,
       valueHandler = valueHandler
     )
@@ -18,7 +18,7 @@ extension [F[_], A](action: => F[A])
       policy: RetryPolicy[F, Throwable],
       errorHandler: ErrorHandler[F, A]
   )(using T: Temporal[F]): F[A] =
-    retry.retryingOnErrors(action)(
+    cats.retry.retryingOnErrors(action)(
       policy = policy,
       errorHandler = errorHandler
     )
@@ -27,7 +27,7 @@ extension [F[_], A](action: => F[A])
       policy: RetryPolicy[F, Either[Throwable, A]],
       errorOrValueHandler: ErrorOrValueHandler[F, A]
   )(using T: Temporal[F]): F[Either[A, A]] =
-    retry.retryingOnFailuresAndErrors(action)(
+    cats.retry.retryingOnFailuresAndErrors(action)(
       policy = policy,
       errorOrValueHandler = errorOrValueHandler
     )

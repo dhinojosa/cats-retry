@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 import cats.instances.all.*
 import cats.{Eq, Monoid, Id}

@@ -33,8 +33,8 @@ We'll add a dependency on the `core` module:
 println(
   s"""
   |```
-  |val catsRetryVersion = "${retry.BuildInfo.version.replaceFirst("\\+.*", "")}"
-  |libraryDependencies += "com.github.cb372" %% "cats-retry" % catsRetryVersion,
+  |val catsRetryVersion = "${cats.retry.BuildInfo.version.replaceFirst("\\+.*", "")}"
+  |libraryDependencies += "org.typelevel" %% "cats-retry" % catsRetryVersion,
   |```
   |""".stripMargin.trim
 )
@@ -47,7 +47,7 @@ no delay between attempts. (See the [retry policies page](./policies) for
 information on more powerful policies).
 
 ```scala mdoc:silent
-import retry._
+import cats.retry._
 
 val retryFiveTimes = RetryPolicies.limitRetries[IO](5)
 ```
@@ -60,7 +60,7 @@ the `IO` monad.
 
 ```scala mdoc:silent
 import scala.concurrent.duration.FiniteDuration
-import retry.RetryDetails.NextStep._
+import cats.retry.RetryDetails.NextStep._
 
 val logMessages = collection.mutable.ArrayBuffer.empty[String]
 
@@ -75,7 +75,7 @@ def logError(err: Throwable, details: RetryDetails): IO[Unit] =
 Now we have a retry policy and an error handler, we can wrap our `IO` in retries.
 
 ```scala mdoc:silent
-import retry.ResultHandler.retryOnAllErrors
+import cats.retry.ResultHandler.retryOnAllErrors
 
 val flakyRequestWithRetry: IO[String] =
   retryingOnErrors(flakyRequest)(

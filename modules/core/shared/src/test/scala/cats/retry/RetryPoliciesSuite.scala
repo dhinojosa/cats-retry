@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 import java.util.concurrent.TimeUnit
 
@@ -10,8 +10,8 @@ import org.scalacheck.{Arbitrary, Gen}
 import org.scalacheck.Prop.forAll
 import org.scalacheck.effect.PropF
 import munit.{CatsEffectSuite, ScalaCheckSuite}
-import retry.PolicyDecision.{DelayAndRetry, GiveUp}
-import retry.RetryPolicies.*
+import cats.retry.PolicyDecision.{DelayAndRetry, GiveUp}
+import cats.retry.RetryPolicies.*
 
 import scala.concurrent.duration.*
 import munit.Location

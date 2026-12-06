@@ -1,9 +1,9 @@
-package retry.mtl
+package cats.retry.mtl
 
 import cats.effect.Temporal
 import cats.mtl.Handle
 import cats.syntax.all.*
-import retry.*
+import cats.retry.*
 
 /*
  * API

@@ -24,7 +24,7 @@ The policy decision can be one of two things:
 
 ## Built-in policies
 
-There are a number of policies available in `retry.RetryPolicies`, including:
+There are a number of policies available in `cats.retry.RetryPolicies`, including:
 
 * `constantDelay` (retry forever, with a fixed delay between retries)
 * `limitRetries` (retry up to N times, with no delay between retries)
@@ -97,8 +97,8 @@ import cats.*
 import cats.effect.IO
 import cats.syntax.all.*
 import scala.concurrent.duration.*
-import retry.RetryPolicy
-import retry.RetryPolicies.*
+import cats.retry.RetryPolicy
+import cats.retry.RetryPolicies.*
 
 val policy = limitRetries[IO](5) join exponentialBackoff[IO](10.milliseconds)
 ```
@@ -203,7 +203,7 @@ The easiest way to define a custom retry policy is to use `RetryPolicy.lift`,
 specifying the monad you need to work in:
 
 ```scala mdoc:silent
-import retry.{RetryPolicy, PolicyDecision}
+import cats.retry.{RetryPolicy, PolicyDecision}
 import java.time.{LocalDate, DayOfWeek}
 
 val onlyRetryOnTuesdays = RetryPolicy.lift[IO, Any] { (_, _) =>

@@ -93,7 +93,7 @@ For example, let's keep rolling a die until we get a six, using `IO`.
 ```scala mdoc:silent
 import cats.effect.IO
 import cats.effect.unsafe.implicits.global
-import retry.*
+import cats.retry.*
 
 import scala.concurrent.duration.*
 
@@ -315,7 +315,7 @@ The cats-retry API is also available as extension methods.
 You need to opt into this using an import:
 
 ```scala mdoc:silent
-import retry.syntax.*
+import cats.retry.syntax.*
 ```
 
 Examples:

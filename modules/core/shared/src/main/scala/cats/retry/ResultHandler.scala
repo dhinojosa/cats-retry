@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 import cats.{Applicative, Functor}
 import cats.syntax.functor.*

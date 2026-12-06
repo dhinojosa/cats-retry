@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 /** The result of inspecting a result or error and deciding what to do next
   */

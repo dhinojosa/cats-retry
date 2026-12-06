@@ -1,13 +1,13 @@
-package retry.mtl
+package cats.retry.mtl
 
 import cats.data.EitherT
 import cats.effect.{IO, Ref}
 import cats.mtl.Raise
 import cats.syntax.all.*
 import munit.CatsEffectSuite
-import retry.{RetryDetails, ResultHandler, RetryPolicies}
-import retry.RetryDetails.NextStep.{GiveUp, DelayAndRetry}
-import retry.HandlerDecision.{Stop, Continue, Adapt}
+import cats.retry.{RetryDetails, ResultHandler, RetryPolicies}
+import cats.retry.RetryDetails.NextStep.{GiveUp, DelayAndRetry}
+import cats.retry.HandlerDecision.{Stop, Continue, Adapt}
 
 import scala.concurrent.duration.*
 
