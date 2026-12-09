@@ -9,4 +9,6 @@ Designed to work with [cats](https://typelevel.org/cats/) and [cats-effect](http
 
 Inspired by the [retry Haskell package](https://hackage.haskell.org/package/retry).
 
-Get started with [Getting started](https://cb372.github.io/cats-retry/docs/index.html)!
+Read the [Getting Started guide](https://typelevel.org/cats-retry/docs/index.html).
+
+Chat with the community on [Typelevel Discord](https://discord.gg/nuuU99Z5n).

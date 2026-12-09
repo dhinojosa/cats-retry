@@ -17,8 +17,8 @@ To use `cats-retry-mtl`, add the following dependency to your `build.sbt`:
 println(
   s"""
   |```
-  |val catsRetryVersion = "${retry.BuildInfo.version.replaceFirst("\\+.*", "")}"
-  |libraryDependencies += "com.github.cb372" %% "cats-retry-mtl" % catsRetryVersion
+  |val catsRetryVersion = "${cats.retry.BuildInfo.version.replaceFirst("\\+.*", "")}"
+  |libraryDependencies += "org.typelevel" %% "cats-retry-mtl" % catsRetryVersion
   |```
   |""".stripMargin.trim
 )
@@ -26,8 +26,8 @@ println(
 
 ## Interaction with cats-retry core combinators
 
-MTL retry works independently from `retry.retryingOnErrors`. The
-`retry.mtl.retryingOnErrors` combinator evaluates retry exclusively on errors
+MTL retry works independently from `cats.retry.retryingOnErrors`. The
+`cats.retry.mtl.retryingOnErrors` combinator evaluates retry exclusively on errors
 produced by `Handle`. Thus errors produced in the effect monad's error channel
 are not taken into account and retry is not triggered.
 
@@ -69,7 +69,7 @@ necessary logging
 Example:
 
 ```scala mdoc:silent
-import retry.{HandlerDecision, ResultHandler, RetryDetails, RetryPolicies}
+import cats.retry.{HandlerDecision, ResultHandler, RetryDetails, RetryPolicies}
 import cats.data.EitherT
 import cats.effect.{Sync, IO}
 import cats.mtl.Handle
@@ -87,7 +87,7 @@ def failingOperation[F[_]: [M[_]] =>> Handle[M, AppError]]: F[Unit] =
 def logError[F[_]: Sync](error: AppError, details: RetryDetails): F[Unit] =
   Sync[F].delay(println(s"Raised error $error. Details $details"))
 
-val effect = retry.mtl.retryingOnErrors(failingOperation[Effect])(
+val effect = cats.retry.mtl.retryingOnErrors(failingOperation[Effect])(
   policy = RetryPolicies.limitRetries[Effect](2),
   errorHandler = (error: AppError, details: RetryDetails) =>
     logError[Effect](error, details).as(
@@ -110,20 +110,20 @@ The cats-retry-mtl API is also available as an extension method.
 You need to opt into this using an import:
 
 ```scala mdoc:silent
-import retry.mtl.syntax.*
+import cats.retry.mtl.syntax.*
 ```
 
 Here's an example showing how extension methods from both the core module and
 the MTL module can be used in combination:
 
 ```scala mdoc:reset:silent
-import retry.*
+import cats.retry.*
 import cats.data.EitherT
 import cats.effect.{Async, LiftIO, IO}
 import cats.syntax.all.*
 import cats.mtl.Handle
-import retry.mtl.syntax.*
-import retry.syntax.*
+import cats.retry.mtl.syntax.*
+import cats.retry.syntax.*
 import scala.concurrent.duration.*
 import cats.effect.unsafe.implicits.global
 

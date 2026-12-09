@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 import java.util.concurrent.TimeUnit
 
@@ -6,7 +6,7 @@ import cats.Applicative
 import cats.effect.std.Random
 import cats.syntax.functor.*
 import cats.syntax.show.*
-import retry.PolicyDecision.*
+import cats.retry.PolicyDecision.*
 
 import scala.concurrent.duration.{Duration, FiniteDuration}
 

@@ -104,7 +104,7 @@ Let's define a result handler to encode the retry logic we wrote in pseudocode a
 ```scala mdoc:silent
 import cats.effect.IO
 import cats.effect.unsafe.implicits.global
-import retry.*
+import cats.retry.*
 
 val handler: ValueHandler[IO, BatchWriteItemResponse] =
   (response: BatchWriteItemResponse, details: RetryDetails) =>

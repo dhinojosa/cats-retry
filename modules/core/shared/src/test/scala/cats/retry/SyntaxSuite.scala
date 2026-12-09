@@ -1,10 +1,10 @@
-package retry
+package cats.retry
 
 import cats.effect.{IO, Ref}
 import munit.CatsEffectSuite
-import retry.RetryDetails.NextStep.DelayAndRetry
-import retry.HandlerDecision.{Stop, Continue}
-import retry.syntax.*
+import cats.retry.RetryDetails.NextStep.DelayAndRetry
+import cats.retry.HandlerDecision.{Stop, Continue}
+import cats.retry.syntax.*
 
 import scala.concurrent.duration.*
 

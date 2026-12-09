@@ -7,13 +7,13 @@ lazy val scalaVersions = List(scalaVersion3)
 inThisBuild(
   Seq(
     scalaVersion := scalaVersion3,
-    organization := "com.github.cb372",
+    organization := "org.typelevel",
     licenses     := Seq(
       "Apache License, Version 2.0" -> url(
         "http://www.apache.org/licenses/LICENSE-2.0.html"
       )
     ),
-    homepage   := Some(url("https://cb372.github.io/cats-retry/")),
+    homepage   := Some(url("https://typelevel.org/cats-retry/")),
     developers := List(
       Developer(
         id = "cb372",
@@ -56,7 +56,7 @@ val scalacheckEffectVersion = "1.0.4"
 
 // All the versions we want to check against for binary compatibility.
 // In general, every time we release a new version, we should add it here.
-val mimaPreviousVersions = Set("4.0.0")
+val mimaPreviousVersions = Set.empty[String]
 
 val core = crossProject(JVMPlatform, JSPlatform)
   .in(file("modules/core"))
@@ -108,18 +108,17 @@ val docs = project
     tpolecatExcludeOptions ++= ScalacOptions.warnUnusedOptions,
     tpolecatExcludeOptions += ScalacOptions.warnNonUnitStatement,
     crossScalaVersions        := Nil,
-    buildInfoPackage          := "retry",
+    buildInfoPackage          := "cats.retry",
     publishArtifact           := false,
     micrositeName             := "cats-retry",
     micrositeAuthor           := "Chris Birchall",
     micrositeDescription      := "cats-retry",
     micrositeBaseUrl          := "/cats-retry",
     micrositeDocumentationUrl := "/cats-retry/docs",
-    micrositeHomepage         := "https://github.com/cb372/cats-retry",
-    micrositeGithubOwner      := "cb372",
+    micrositeHomepage         := "https://github.com/typelevel/cats-retry",
+    micrositeGithubOwner      := "typelevel",
     micrositeGithubRepo       := "cats-retry",
-    micrositeGitterChannel    := true,
-    micrositeGitterChannelUrl := "typelevel/cats-retry",
+    micrositeGitterChannel    := false,
     micrositeTwitterCreator   := "@cbirchall",
     mdocIn                    := (Compile / sourceDirectory).value / "mdoc",
     micrositeShareOnSocial    := true,

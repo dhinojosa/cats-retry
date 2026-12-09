@@ -1,4 +1,4 @@
-package retry
+package cats.retry
 
 object Fibonacci:
   def fibonacci(n: Int): Long =
