@@ -1,4 +1,4 @@
-package c
+package org.typelevel.example
 
 import cats.effect.Temporal
 import cats.mtl.Handle
