@@ -17,6 +17,9 @@ jobs:
       - uses: sbt/setup-sbt@v1
       - name: Test
         run: sbt -J-Xms4G -J-Xmx4G +test
+      - name: Test the cats-retry 4.x to 5.x migration
+        working-directory: scalafix
+        run: sbt 'tests / test' 'output / compile'
   bincompat:
     runs-on: ubuntu-latest
     steps:
