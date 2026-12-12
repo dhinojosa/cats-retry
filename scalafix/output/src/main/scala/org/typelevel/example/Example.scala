@@ -2,12 +2,12 @@ package org.typelevel.example
 
 import cats.effect.Temporal
 import cats.mtl.Handle
-import retry.*
-import retry.syntax.*
-import retry.mtl.syntax.*
+import cats.retry.*
+import cats.retry.syntax.*
+import cats.retry.mtl.syntax.*
 
 object Example:
-  val initialStatus: RetryStatus = _root_.retry.RetryStatus.NoRetriesYet
+  val initialStatus: RetryStatus = cats.retry.RetryStatus.NoRetriesYet
 
   def retryErrors[F[_]: Temporal, A](
       action: F[A],

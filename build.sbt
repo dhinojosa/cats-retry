@@ -133,18 +133,9 @@ val root = project
     coreJS,
     mtlJVM,
     mtlJS,
-    docs,
-    scalafixRules
+    docs
   )
   .settings(
     publishArtifact    := false,
     crossScalaVersions := Nil
-  )
-
-lazy val scalafixRules = project
-  .in(file("scalafix"))
-  .settings(
-    scalaVersion                           := "2.13.18",
-    libraryDependencies += "ch.epfl.scala" %% "scalafix-core" % "0.14.7",
-    publish / skip                         := true
   )
