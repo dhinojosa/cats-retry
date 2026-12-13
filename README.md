@@ -13,6 +13,6 @@ Designed to work with [cats](https://typelevel.org/cats/) and [cats-effect](http
 Inspired by the [retry Haskell
 package](https://hackage.haskell.org/package/retry).
 
-Read the [Getting Started guide](https://typelevel.org/cats-retry/docs/index.html).
+Read the [Getting Started guide](https://typelevel.org/cats-retry/).
 
 Thank you to [@impurepics](https://twitter.com/impurepics) for the amazing logo!
