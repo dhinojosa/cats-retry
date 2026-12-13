@@ -1,6 +1,6 @@
 inThisBuild(
   Seq(
-    scalaVersion       := "3.3.8",
+    scalaVersion       := "3.3.9",
     crossScalaVersions := Seq(scalaVersion.value),
     tlJdkRelease       := Some(17),
     tlBaseVersion      := "5.0",
