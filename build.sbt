@@ -57,6 +57,10 @@ val munitCatsEffectVersion  = "2.2.1"
 val disciplineVersion       = "2.0.0"
 val scalacheckEffectVersion = "2.1.0"
 
+lazy val copyrightHeader = headerLicense := startYear.value.map { year =>
+  HeaderLicense.ALv2(year.toString, "Chris Birchall and other contributors")
+}
+
 lazy val sharedTestSettings = Seq(
   libraryDependencies ++= Seq(
     "org.scalameta" %%% "munit-scalacheck"  % munitVersion           % Test,
@@ -72,7 +76,7 @@ lazy val nativeCompatibilitySettings = Seq(
 lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
   .crossType(CrossType.Full)
   .in(file("modules/core"))
-  .settings(sharedTestSettings)
+  .settings(copyrightHeader, sharedTestSettings)
   .settings(
     name := "cats-retry",
     libraryDependencies ++= Seq(
@@ -89,7 +93,7 @@ lazy val mtl = crossProject(JVMPlatform, JSPlatform, NativePlatform)
   .crossType(CrossType.Full)
   .in(file("modules/mtl"))
   .dependsOn(core)
-  .settings(sharedTestSettings)
+  .settings(copyrightHeader, sharedTestSettings)
   .settings(
     name                                    := "cats-retry-mtl",
     libraryDependencies += "org.typelevel" %%% "cats-mtl" % catsMtlVersion
@@ -99,6 +103,7 @@ lazy val mtl = crossProject(JVMPlatform, JSPlatform, NativePlatform)
 lazy val docs = project
   .in(file("modules/docs"))
   .enablePlugins(TypelevelSitePlugin, NoPublishPlugin)
+  .settings(copyrightHeader)
   .dependsOn(core.jvm, mtl.jvm)
   .settings(
     name := "cats-retry",
