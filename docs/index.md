@@ -1,8 +1,3 @@
----
-layout: docs
-title: Getting started
----
-
 # Getting started
 
 Let's start with a realistic example.
@@ -29,21 +24,14 @@ some retry logic.
 
 We'll add a dependency on the `core` module:
 
-````scala mdoc:passthrough
-println(
-  s"""
-  |```
-  |val catsRetryVersion = "${cats.retry.BuildInfo.version.replaceFirst("\\+.*", "")}"
-  |libraryDependencies += "org.typelevel" %% "cats-retry" % catsRetryVersion,
-  |```
-  |""".stripMargin.trim
-)
-````
+```scala
+libraryDependencies += "org.typelevel" %% "cats-retry" % "@VERSION@"
+```
 
-(Note: if you're using Scala.js, you'll need a `%%%` instead of `%%`.)
+(Note: if you're using Scala.js or Scala Native, you'll need a `%%%` instead of `%%`.)
 
 First we'll need a retry policy. We'll keep it simple: retry up to 5 times, with
-no delay between attempts. (See the [retry policies page](./policies) for
+no delay between attempts. (See the [retry policies page](policies.md) for
 information on more powerful policies).
 
 ```scala mdoc:silent
@@ -96,6 +84,6 @@ logMessages.foreach(println)
 
 Next steps:
 
-- Learn about the other available [combinators](./combinators)
-- Learn about the [MTL combinators](./mtl-combinators)
-- Learn more about [retry policies](./policies)
+- Learn about the other available [combinators](combinators.md)
+- Learn about the [MTL combinators](mtl-combinators.md)
+- Learn more about [retry policies](policies.md)

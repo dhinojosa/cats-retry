@@ -1,8 +1,3 @@
----
-layout: docs
-title: MTL Combinators
----
-
 # MTL Combinators
 
 The `cats-retry-mtl` module provides two additional retry methods that operating
@@ -13,16 +8,9 @@ with errors produced by `Handle` from
 
 To use `cats-retry-mtl`, add the following dependency to your `build.sbt`:
 
-````scala mdoc:passthrough
-println(
-  s"""
-  |```
-  |val catsRetryVersion = "${cats.retry.BuildInfo.version.replaceFirst("\\+.*", "")}"
-  |libraryDependencies += "org.typelevel" %% "cats-retry-mtl" % catsRetryVersion
-  |```
-  |""".stripMargin.trim
-)
-````
+```scala
+libraryDependencies += "org.typelevel" %% "cats-retry-mtl" % "@VERSION@"
+```
 
 ## Interaction with cats-retry core combinators
 

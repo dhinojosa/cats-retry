@@ -1,8 +1,3 @@
----
-layout: docs
-title: Combinators
----
-
 # Combinators
 
 The library offers a few slightly different ways to wrap your operations with

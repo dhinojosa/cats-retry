@@ -1,8 +1,3 @@
----
-layout: docs
-title: Adaptation
----
-
 # Adaptation
 
 When faced with a failure or an error, stubbornly retrying the same action is
