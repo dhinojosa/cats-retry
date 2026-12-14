@@ -1,20 +1,14 @@
-import _root_.org.typelevel.scalacoptions.ScalacOptions
-import sbtcrossproject.CrossPlugin.autoImport.crossProject
-
-lazy val scalaVersion3 = "3.3.6"
-lazy val scalaVersions = List(scalaVersion3)
-
 inThisBuild(
   Seq(
-    scalaVersion := scalaVersion3,
-    organization := "org.typelevel",
-    licenses     := Seq(
-      "Apache License, Version 2.0" -> url(
-        "http://www.apache.org/licenses/LICENSE-2.0.html"
-      )
-    ),
-    homepage   := Some(url("https://typelevel.org/cats-retry/")),
-    developers := List(
+    scalaVersion       := "3.3.9",
+    crossScalaVersions := Seq(scalaVersion.value),
+    tlJdkRelease       := Some(17),
+    tlBaseVersion      := "5.0",
+    organization       := "org.typelevel",
+    licenses           := Seq(License.Apache2),
+    startYear          := Some(2018),
+    homepage           := Some(url("https://typelevel.org/cats-retry/")),
+    developers         := List(
       Developer(
         id = "cb372",
         name = "Chris Birchall",
@@ -40,10 +34,19 @@ inThisBuild(
         url = url("https://github.com/ccantarero91")
       )
     ),
-    versionScheme         := Some("semver-spec"),
-    mimaPreviousArtifacts := Set.empty,
-    scalafmtOnCompile     := false
+    githubWorkflowJavaVersions := Seq(JavaSpec.temurin("17")),
+    githubWorkflowTargetTags   := Seq("v5.*"),
+    tlCiReleaseBranches        := Seq("main"),
+    tlSitePublishBranch        := None,
+    tlCiHeaderCheck            := false
   )
+)
+
+// The migration rule has its own sbt build. Run it once in the JVM job.
+ThisBuild / githubWorkflowBuild += WorkflowStep.Run(
+  List("sbt verifyMigration"),
+  name = Some("Test the cats-retry 4.x to 5.x migration"),
+  cond = Some("matrix.project == 'rootJVM'")
 )
 
 val catsVersion             = "2.13.0"
@@ -52,90 +55,85 @@ val catsMtlVersion          = "1.7.0"
 val munitVersion            = "1.3.1"
 val munitCatsEffectVersion  = "2.2.1"
 val disciplineVersion       = "2.0.0"
-val scalacheckEffectVersion = "1.0.4"
+val scalacheckEffectVersion = "2.1.0"
 
-// All the versions we want to check against for binary compatibility.
-// In general, every time we release a new version, we should add it here.
-val mimaPreviousVersions = Set.empty[String]
+lazy val copyrightHeader = headerLicense := startYear.value.map { year =>
+  HeaderLicense.ALv2(year.toString, "Chris Birchall and other contributors")
+}
 
-val core = crossProject(JVMPlatform, JSPlatform)
+lazy val sharedTestSettings = Seq(
+  libraryDependencies ++= Seq(
+    "org.scalameta" %%% "munit-scalacheck"  % munitVersion           % Test,
+    "org.typelevel" %%% "munit-cats-effect" % munitCatsEffectVersion % Test
+  )
+)
+
+// Native artifacts were first added after 5.0.0.
+lazy val nativeCompatibilitySettings = Seq(
+  tlMimaPreviousVersions ~= (_ - "5.0.0")
+)
+
+lazy val core = crossProject(JVMPlatform, JSPlatform, NativePlatform)
+  .crossType(CrossType.Full)
   .in(file("modules/core"))
+  .settings(copyrightHeader, sharedTestSettings)
   .settings(
-    name               := "cats-retry",
-    crossScalaVersions := scalaVersions,
+    name := "cats-retry",
     libraryDependencies ++= Seq(
       "org.typelevel" %%% "cats-core"         % catsVersion,
       "org.typelevel" %%% "cats-effect"       % catsEffectVersion,
-      "org.scalameta" %%% "munit-scalacheck"  % munitVersion            % Test,
-      "org.typelevel" %%% "munit-cats-effect" % munitCatsEffectVersion  % Test,
-      "org.typelevel" %%% "scalacheck-effect" % scalacheckEffectVersion % Test,
       "org.typelevel" %%% "cats-laws"         % catsVersion             % Test,
-      "org.typelevel" %%% "discipline-munit"  % disciplineVersion       % Test
-    ),
-    mimaPreviousArtifacts := mimaPreviousVersions.map(v => organization.value %%% name.value % v),
-    Test / tpolecatExcludeOptions += ScalacOptions.warnNonUnitStatement
+      "org.typelevel" %%% "discipline-munit"  % disciplineVersion       % Test,
+      "org.typelevel" %%% "scalacheck-effect" % scalacheckEffectVersion % Test
+    )
   )
-val coreJVM = core.jvm
-val coreJS  = core.js
+  .nativeSettings(nativeCompatibilitySettings)
 
-val mtlRetry = crossProject(JVMPlatform, JSPlatform)
+lazy val mtl = crossProject(JVMPlatform, JSPlatform, NativePlatform)
+  .crossType(CrossType.Full)
   .in(file("modules/mtl"))
-  .jvmConfigure(_.dependsOn(coreJVM))
-  .jsConfigure(_.dependsOn(coreJS))
+  .dependsOn(core)
+  .settings(copyrightHeader, sharedTestSettings)
   .settings(
-    name               := "cats-retry-mtl",
-    crossScalaVersions := scalaVersions,
-    libraryDependencies ++= Seq(
-      "org.typelevel" %%% "cats-mtl"          % catsMtlVersion,
-      "org.typelevel" %%% "munit-cats-effect" % munitCatsEffectVersion % Test,
-      "org.scalameta" %%% "munit-scalacheck"  % munitVersion           % Test
-    ),
-    mimaPreviousArtifacts := Set.empty,
-    mimaPreviousArtifacts := mimaPreviousVersions.map(v => organization.value %%% name.value % v),
-    Test / tpolecatExcludeOptions += ScalacOptions.warnNonUnitStatement
+    name                                    := "cats-retry-mtl",
+    libraryDependencies += "org.typelevel" %%% "cats-mtl" % catsMtlVersion
   )
-val mtlJVM = mtlRetry.jvm
-val mtlJS  = mtlRetry.js
+  .nativeSettings(nativeCompatibilitySettings)
 
-val docs = project
+lazy val docs = project
   .in(file("modules/docs"))
-  .dependsOn(coreJVM, mtlJVM)
-  .enablePlugins(MicrositesPlugin, BuildInfoPlugin)
+  .enablePlugins(TypelevelSitePlugin, NoPublishPlugin)
+  .settings(copyrightHeader)
+  .dependsOn(core.jvm, mtl.jvm)
   .settings(
-    libraryDependencies ++= Seq(
-      "software.amazon.awssdk" % "dynamodb" % "2.29.43"
-    ),
-    tpolecatExcludeOptions ++= ScalacOptions.warnUnusedOptions,
-    tpolecatExcludeOptions += ScalacOptions.warnNonUnitStatement,
-    crossScalaVersions        := Nil,
-    buildInfoPackage          := "cats.retry",
-    publishArtifact           := false,
-    micrositeName             := "cats-retry",
-    micrositeAuthor           := "Chris Birchall",
-    micrositeDescription      := "cats-retry",
-    micrositeBaseUrl          := "/cats-retry",
-    micrositeDocumentationUrl := "/cats-retry/docs",
-    micrositeHomepage         := "https://github.com/typelevel/cats-retry",
-    micrositeGithubOwner      := "typelevel",
-    micrositeGithubRepo       := "cats-retry",
-    micrositeGitterChannel    := false,
-    micrositeTwitterCreator   := "@cbirchall",
-    mdocIn                    := (Compile / sourceDirectory).value / "mdoc",
-    micrositeShareOnSocial    := true,
-    micrositePushSiteWith     := GitHub4s,
-    micrositeGithubToken      := sys.env.get("GITHUB_TOKEN")
+    name := "cats-retry",
+    Compile / scalacOptions ~= (_.filterNot(_.startsWith("-Wunused"))),
+    moduleName                                     := "cats-retry-docs",
+    libraryDependencies += "software.amazon.awssdk" % "dynamodb" % "2.29.43"
   )
 
-val root = project
-  .in(file("."))
-  .aggregate(
-    coreJVM,
-    coreJS,
-    mtlJVM,
-    mtlJS,
-    docs
+lazy val root = tlCrossRootProject.aggregate(core, mtl)
+
+lazy val verifyMigration = taskKey[Unit]("Test the Scalafix migration and compile its expected output")
+
+verifyMigration := {
+  val migrationBuild = baseDirectory.value / "scalafix"
+  val command        = Seq("sbt", "tests / test", "output / compile")
+  if (scala.sys.process.Process(command, migrationBuild).! != 0)
+    sys.error("Scalafix migration verification failed")
+}
+
+Global / tlCommandAliases ++= Map(
+  "format" -> List("scalafmtAll", "scalafmtSbt"),
+  "verify" -> List(
+    "headerCheckAll",
+    "scalafmtCheckAll",
+    "scalafmtSbtCheck",
+    "githubWorkflowCheck",
+    "test",
+    "mimaReportBinaryIssues",
+    "doc",
+    "docs/tlSite",
+    "verifyMigration"
   )
-  .settings(
-    publishArtifact    := false,
-    crossScalaVersions := Nil
-  )
+)

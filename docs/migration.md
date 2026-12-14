@@ -1,8 +1,3 @@
----
-layout: docs
-title: Migration Guide
----
-
 # cats-retry v3 -> v4 Migration Guide
 
 The major changes in v4 are as follows:
@@ -40,7 +35,7 @@ If you use the `alleycats` module, please stick with cats-retry v3.
 
 The biggest new feature in v4 is support for adaptation.
 
-Please see the [adaptation docs](./adaptation) for an explanation and a worked example.
+Please see the [adaptation docs](adaptation.md) for an explanation and a worked example.
 
 ## Dynamic retry policies
 
@@ -51,7 +46,7 @@ that occurred.
 This means that `RetryPolicy` now has an extra type parameter. All the built-in
 policies set this type param to `Any`.
 
-Please see the [retry policies docs](./policies) for more details.
+Please see the [retry policies docs](policies.md) for more details.
 
 ## API redesign
 
@@ -260,7 +255,7 @@ result or the error that was raised, plus the retry details, does any necessary
 logging, and decides what to do next.
 
 See the [`retryingOnFailuresAndErrors`
-docs](./combinators#retryingonfailuresanderrors) for more details on how to
+docs](combinators.md#retryingonfailuresanderrors) for more details on how to
 write an `ErrorOrValueHandler`.
 
 The result is now `F[Either[A, A]]`. This is to indicate whether the returned
@@ -308,7 +303,7 @@ error that was raised, plus the retry details, does any necessary logging, and
 decides what to do next.
 
 See the [`retryingOnFailuresAndErrors`
-docs](./combinators#retryingonfailuresanderrors) for more details on how to
+docs](combinators.md#retryingonfailuresanderrors) for more details on how to
 write an `ErrorOrValueHandler`.
 
 The result is now `F[Either[A, A]]`. This is to indicate whether the returned

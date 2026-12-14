@@ -1,8 +1,3 @@
----
-layout: docs
-title: Retry policies
----
-
 # Retry policies
 
 A retry policy is a function that takes as input:
